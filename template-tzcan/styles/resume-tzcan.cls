@@ -1,7 +1,8 @@
 % ============================================================
 % resume-tzcan.cls —— 个人简历文档类
 % ============================================================
-% 本类不接受任何类选项，字号 11pt、纸张 A4、页边距等一律写死在下面。
+% 本类支持 english 类选项：启用后，各组件将内置中文标签切换为英文；
+% 未指定时保持中文。字号 11pt、纸张 A4、页边距等一律写死在下面。
 % 理由：这些值与「照片 xshift」「边框几何」「分割线与照片右边界对齐」互相咬合，
 % 拆成可调选项等于把耦合关系暴露给使用者，容易一改就错位。
 % 要改版式请直接改本文件里的值，并同步检查 tzcan-personalinfo.sty
@@ -9,8 +10,11 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{resume-tzcan}[2026/10/12 Created by Tzcan]
 
-% 本类零选项：收到任何选项只报警告，不改行为。
-\DeclareOption*{\ClassWarning{resume-tzcan}{本类不接受选项，已忽略 \CurrentOption}}
+% 语言选项：默认中文，只有显式传入 english 时才切换组件内置标签。
+\newif\ifcvenglish
+\cvenglishfalse
+\DeclareOption{english}{\cvenglishtrue}
+\DeclareOption*{\ClassWarning{resume-tzcan}{本类不支持选项，已忽略 \CurrentOption}}
 \ProcessOptions\relax
 
 % 基础类。字号与纸张在这里定死，不接受使用者覆盖。

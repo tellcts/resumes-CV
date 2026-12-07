@@ -38,7 +38,7 @@
 % \ExplSyntaxOn 之外，否则名字会被 expl3 的 catcode 规则处理。
 \newcommand{\cvinternshiplabel}[1]{%
   \vspace{0.4ex}%
-  \noindent{\small\textbf{#1：}}%
+  \noindent{\small\textbf{#1\cvlabelpunctuation}}%
 }
 
 % 内部：实习条目标题 —— 块式：标签独占一行（岗位职责 / 产出成果，后接圆点列表）
@@ -101,14 +101,14 @@
   % --- 岗位职责 ---
   \__cv_if_notblank:Nn \l__cv_in_duty_tl
   {
-    \cvinternshiplabelblock{岗位职责}
+    \cvinternshiplabelblock{\ifcvenglish Responsibilities\else 岗位职责\fi}
     \small
     \cvbulletlist{\l__cv_in_duty_tl}
   }
   % --- 产出成果 ---
   \__cv_if_notblank:Nn \l__cv_in_achievement_tl
   {
-    \cvinternshiplabelblock{产出成果}
+    \cvinternshiplabelblock{\ifcvenglish Achievements\else 产出成果\fi}
     \small
     \cvbulletlist{\l__cv_in_achievement_tl}
   }
