@@ -47,13 +47,11 @@
 % 注意：这两个 \newcommand 的名字不含 "_" 和 ":"，必须留在下面的
 % \ExplSyntaxOn 之外，否则名字会被 expl3 的 catcode 规则处理。
 \newcommand{\cvprojectlabel}[1]{%
-  \vspace{0.4ex}%
   \noindent\cvfieldlabel{#1}%
 }
 
 % 内部：项目条目标题 —— 块式：标签独占一行（个人职责 / 项目亮点，后接圆点列表）
 \newcommand{\cvprojectlabelblock}[1]{%
-  \vspace{0.4ex}%
   \noindent\cvlabelstyle{#1}\par
 }
 

@@ -44,13 +44,11 @@
 % 注意：这两个 \newcommand 的名字不含 "_" 和 ":"，必须留在下面的
 % \ExplSyntaxOn 之外，否则名字会被 expl3 的 catcode 规则处理。
 \newcommand{\cvworklabel}[1]{%
-  \vspace{0.4ex}%
   \noindent{\small\textbf{#1\cvlabelpunctuation}}%
 }
 
 % 内部：工作条目标题 —— 块式：标签独占一行（工作职责 / 工作成果，后接圆点列表）
 \newcommand{\cvworklabelblock}[1]{%
-  \vspace{0.4ex}%
   \noindent{\small\textbf{#1}}\par
 }
 

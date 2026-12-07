@@ -37,13 +37,11 @@
 % 注意：这两个 \newcommand 的名字不含 "_" 和 ":"，必须留在下面的
 % \ExplSyntaxOn 之外，否则名字会被 expl3 的 catcode 规则处理。
 \newcommand{\cvinternshiplabel}[1]{%
-  \vspace{0.4ex}%
   \noindent{\small\textbf{#1\cvlabelpunctuation}}%
 }
 
 % 内部：实习条目标题 —— 块式：标签独占一行（岗位职责 / 产出成果，后接圆点列表）
 \newcommand{\cvinternshiplabelblock}[1]{%
-  \vspace{0.4ex}%
   \noindent{\small\textbf{#1}}\par
 }
 
