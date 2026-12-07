@@ -96,6 +96,16 @@
 % 字号、行距、页边距、组件间距和边框几何仍由模板原有参数控制。
 \RequirePackage[fontset=fandol]{ctex}
 
+% 英文模式使用 TeX Live 自带的 Latin Modern Roman Demi。
+% 只替换西文字体，ctex 的 Fandol 中文字体配置保持不变。
+\ifcvenglish
+  \setmainfont{lmromandemi10-regular.otf}[
+    ItalicFont     = lmromandemi10-oblique.otf,
+    BoldFont       = lmromandemi10-regular.otf,
+    BoldItalicFont = lmromandemi10-oblique.otf
+  ]
+\fi
+
 % 统一正文：模板中的 \small 统一定为 11pt，与常规字号一致。
 % 行距同步设为模板正文的标准行距 13.6pt。
 \renewcommand{\small}{\fontsize{11pt}{13.6pt}\selectfont}
