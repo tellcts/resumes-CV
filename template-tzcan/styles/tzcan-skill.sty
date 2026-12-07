@@ -3,17 +3,18 @@
 % ============================================================
 %
 % 提供：\cvskillcategory
-% 依赖：tzcan-common（\__cv_if_notblank:Nn）
+% 依赖：tzcan-common（\__cv_if_notblank:Nn、\cvbulletlist、\cvlisttopcorrection）
 %
 % 键名      含义        写法
 % ────────────────────────────────────────────────────────
-% name      分类名称     name    = {计算机基础与编程}   （加粗，自动补「：」）
+% name      分类名称     name    = {计算机基础与编程}   （加粗，自动补语言对应冒号）
 % content   分类内容     content = {掌握数据结构、操作系统，……}
 %
 % 用法：\cvskillcategory{ name = {...}, content = {...} }
 %
-% 说明：content 为空时整条不输出（只有名称没有内容的分类没有意义）；
-%       name 省略时只输出内容，不带「名称：」前缀。
+% 说明：每个非空分类都渲染为一条圆点列表项；
+%       content 为空时整条不输出（只有名称没有内容的分类没有意义）；
+%       name 省略时只输出内容，不带名称与冒号前缀。
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{tzcan-skill}[2026/10/12 专业技能]
@@ -23,6 +24,7 @@
 
 \tl_new:N \l__cv_skill_name_tl
 \tl_new:N \l__cv_skill_content_tl
+\bool_new:N \g__cv_skill_has_entry_bool
 
 \keys_define:nn { cv / skill }
 {
@@ -38,13 +40,19 @@
   \keys_set:nn { cv / skill } {#1}
   \__cv_if_notblank:Nn \l__cv_skill_content_tl
   {
-    \noindent
-    {\small
-      \__cv_if_notblank:Nn \l__cv_skill_name_tl { \textbf{\l__cv_skill_name_tl}：}
+    % 仅首个分类抵消 itemize 首行相对普通文本多出的上方高度。
+    \bool_if:NF \g__cv_skill_has_entry_bool
+    {
+      \vspace*{-\cvlisttopcorrection}
+      \bool_gset_true:N \g__cv_skill_has_entry_bool
+    }
+    \small
+    \cvbulletlist{
+      \item
+      \__cv_if_notblank:Nn \l__cv_skill_name_tl
+        { \textbf{\l__cv_skill_name_tl}\cvlabelpunctuation }
       \l__cv_skill_content_tl
     }
-    \par
-    \vspace{0.15ex}
   }
   \group_end:
 }

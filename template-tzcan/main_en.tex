@@ -1,0 +1,217 @@
+% ============================================================
+% main_en.tex - English resume content
+% ============================================================
+% All layout is provided by the resume-tzcan document class.
+% This file contains content only.
+%
+% Compile from template-tzcan/:
+%   latexmk main_en.tex           one-time build
+%   latexmk -pvc main_en.tex      continuous build
+%
+% Output: build/main_en.pdf
+% ============================================================
+
+\documentclass[english]{resume-tzcan}
+
+% University watermark. Paths are relative to the template root.
+\addwatermark[opacity=0.09]{assets/badges/ecjtu.png}{center}
+
+\begin{document}
+
+% ============================================
+% Personal information
+% ============================================
+
+\cvname{Tzcan}
+
+\cvpersonalinfo{
+  phone    = {+86 188--8888--8888},
+  email    = {someone@example.com},
+  link     = {https://github.com/tellcts | GitHub},
+  age      = {21 years old},
+  gender   = {Male},
+  identity = {2027 Graduate},
+  %   target   = {Digitalization Engineer},
+}
+
+% One-inch portrait in the top-right corner.
+\cvphototopright[2.5cm]{assets/images/person.png}
+
+% Reduce the gap between personal information and the first section.
+\vspace{-2.5em}
+
+% ============================================
+% Projects
+% ============================================
+\cvsection{\faLaptopCode}{Projects}
+\cvproject{
+  name = {Data Visualization and Analysis},
+  date = {2026.06 --- 2026.08},
+  %   link = {https://github.com/your-github/your-project},
+  intro = {Built production-line test data for manufacturing quality analysis and stored it in SQLite. Used Pandas to calculate yield, perform SPC process control, and analyze defect trends; generated charts and PDF reports and provided both a CLI and a Streamlit dashboard.},
+  tech = {Python~\midbullet~Pandas~\midbullet~NumPy~\midbullet~Matplotlib~\midbullet~SQLite~\midbullet~Streamlit~\midbullet~ReportLab},
+  duty = {
+  \item Data modeling and statistics: Designed the SQLite schema, defined insertion-loss and return-loss thresholds, and calculated yield and defect distribution by batch.
+  \item SPC process control: Implemented X-bar-R control charts and Cpk calculation and applied the Western Electric rules for out-of-control detection.
+  },
+  highlight = {
+  \item One-command reporting: A single CLI command runs the complete analysis, charting, and PDF reporting workflow with reproducible results.
+  \item Dashboard reuse: The web dashboard and CLI share the same analysis logic, enabling code-free self-service access.
+  },
+}
+
+\cvproject{
+  name = {Docker-Based Linux Host Monitoring Platform},
+  date = {2026.02 --- 2026.04},
+  %   link = {https://www.example.com/project},
+  intro = {As the number of enterprise Linux servers increased, manual inspection could no longer detect CPU, memory, disk, and network anomalies promptly. Built a lightweight monitoring platform with Docker Compose, using Prometheus to collect and store metrics, Node Exporter to collect host status, Grafana for visualization, and alert rules for rapid anomaly detection and diagnosis.},
+  tech = {Docker Compose~\midbullet~Prometheus~\midbullet~Node Exporter~\midbullet~Grafana~\midbullet~PromQL},
+  duty = {
+  \item Component deployment: Deployed Prometheus, Grafana, and Node Exporter with Docker Compose.
+  \item Metric collection: Deployed Node Exporter on Linux hosts to collect operating status metrics.
+  \item Visualization dashboards: Configured resource dashboards in Grafana for CPU, memory, disk, and network trends.
+  \item Query analysis: Wrote PromQL queries to analyze server resource status and identify heavily loaded or abnormal hosts.
+  \item Alert rules: Configured alerts for high CPU load, low disk space, and host failures and connected them to notifications.
+  },
+}
+
+% ============================================
+% Internships
+% ============================================
+\cvsection{\faBriefcase}{Internships}
+
+\cvinternship{
+  position = {Network Operations Development Intern},
+  company  = {Example Information Technology Co., Ltd.},
+  date     = {2026.07 --- 2026.09},
+  duty = {
+  \item Equipment inspection: Inspected active endpoints and servers on schedule, recorded their status, and escalated potential risks.
+  \item Incident handling: Received repair requests and followed a symptom, cause, and resolution workflow, documenting each case in the operations log.
+  \item Script development: Developed inspection and backup scripts in Shell and Python to replace manual operations.
+  \item Monitoring maintenance: Extended Prometheus and Grafana dashboards and alert rules.
+  \item Documentation: Organized common issues and operating procedures into a searchable handbook for colleagues.
+  },
+  achievement = {
+  \item Inspection efficiency: Reduced routine inspection time from 20 minutes to 2 minutes and automated anomaly logging.
+  \item Alert coverage: Added disk and load alerts, reducing anomaly detection and diagnosis to within 10 minutes.
+  },
+}
+
+\cvinternship{
+  position = {Technical Support Intern},
+  company  = {Example Cloud Computing Co., Ltd.},
+  date     = {2025.07 --- 2025.09},
+  duty = {
+  \item Ticket support: Handled tickets related to cloud hosts, networking, and accounts, recorded symptoms, and followed up on resolutions.
+  \item Resource verification: Checked instance specifications, disk capacity, and security group configurations against checklists and documented anomalies.
+  \item Deployment assistance: Assisted with deployment of test environments and maintained service startup commands and configuration notes.
+  },
+  achievement = {
+  \item Ticket knowledge base: Summarized frequent issues and resolution steps into a quick-reference guide.
+  \item Deployment standards: Added environment checklists to reduce repeated configuration and delivery omissions.
+  },
+}
+
+% ============================================
+% Work experience
+% ============================================
+\cvsection{\faBuilding}{Work Experience}
+
+\cvwork{
+  position = {System Operations Engineer},
+  company  = {Example Network Technology Co., Ltd.},
+  date     = {2026.10 --- 2027.06},
+  duty = {
+  \item Daily operations: Performed routine inspection and maintenance for internal servers and office endpoints.
+  \item Script development: Developed automation scripts in Shell and Python to reduce repetitive manual work.
+  \item Monitoring and alerting: Maintained the Prometheus and Grafana monitoring stack and improved alert rules.
+  \item Backup and recovery: Created and executed data backup plans and regularly verified recoverability.
+  },
+  achievement = {
+  \item Monitoring coverage: Increased monitoring coverage from 60\% to 95\% and reduced fault detection time by half.
+  \item Efficiency improvement: Replaced three routine manual operations with automation scripts, saving about four hours per week.
+  },
+}
+
+\cvwork{
+  position = {IT Operations Engineer},
+  company  = {Example Data Technology Co., Ltd.},
+  date     = {2024.07 --- 2025.06},
+  duty = {
+  \item Endpoint support: Installed, configured, and troubleshot office computers, printers, and conference equipment.
+  \item Data backup: Executed backups for servers and critical business data and performed periodic recovery checks.
+  \item Asset management: Maintained equipment inventories and assignment records and performed regular asset audits.
+  },
+  achievement = {
+  \item Support efficiency: Built a knowledge base for common failures to shorten the average endpoint resolution time.
+  \item Backup standards: Improved backup inspection records and increased traceability of data recovery work.
+  },
+}
+
+% ============================================
+% Education
+% ============================================
+\cvsection{\faGraduationCap}{Education}
+\cveducation{
+  date    = {2023.09 --- 2027.06},
+  school  = {ECJTU},
+  major   = {Computer Science},
+  degree  = {Bachelor's Degree},
+  content = {
+  \item Major ranking: Top 20\% (GPA: 4.0 / 5.0)
+  \item Core courses: Software Engineering, Database Systems, Data Structures, Computer Networks, Operating Systems, and Linux
+  },
+}
+
+% ============================================
+% Technical skills
+% ============================================
+\cvsection{\faGear}{Technical Skills}
+\cvskillcategory{
+  %   name    = {Documentation and Communication},
+  content = {Experienced in technical writing with LaTeX and Markdown; able to read and write professional English emails and collaborate effectively with others.},
+}
+\cvskillcategory{
+  %   name    = {Programming and Scripting},
+  content = {Proficient in Python and its common libraries, with a foundation in C\#. Able to read and maintain code and use AI tools to complete medium- to high-complexity development tasks.},
+}
+\cvskillcategory{
+  %   name    = {Development and Integration},
+  content = {Familiar with development workflows and system integration; experienced in building web APIs with FastAPI and hosting web services with Nginx and Apache.},
+}
+\cvskillcategory{
+  %   name    = {Databases and SQL},
+  content = {Familiar with Oracle Database and common SQL queries, multi-table joins, indexes, transactions, and other database fundamentals.},
+}
+
+% ============================================
+% Honors and certifications
+% ============================================
+\cvsection{\faAward}{Honors and Certifications}
+\cvhonor{
+  date  = {2025.06},
+  award = {College English Test Band 6 (CET-6)},
+}
+
+\cvhonor{
+  date  = {2025.12},
+  award = {National Professional Qualification in Computer Technology and Software~\midbullet~Information Security Engineer},
+}
+
+\cvhonor{
+  date  = {2026.06},
+  award = {National Professional Qualification in Computer Technology and Software~\midbullet~Database System Engineer},
+}
+
+% ============================================
+% Professional summary
+% ============================================
+\cvsection{\faCircleUser}{Professional Summary}
+\cvselfassessment
+{
+\item Problem solving: Reproduce and isolate failures first, then inspect logs and documentation to identify root causes and record the process to prevent duplicate investigation.
+\item Collaboration: Document procedures and share them with colleagues; explain the symptoms and impact first, followed by the response and resolution.
+\item Ownership under pressure: Prioritize tasks with clear checklists, verify changes before delivery, and avoid presenting unverified conclusions as results.
+}
+
+\end{document}

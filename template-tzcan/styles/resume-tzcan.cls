@@ -1,7 +1,8 @@
 % ============================================================
 % resume-tzcan.cls —— 个人简历文档类
 % ============================================================
-% 本类不接受任何类选项，字号 11pt、纸张 A4、页边距等一律写死在下面。
+% 本类支持 english 类选项：启用后，各组件将内置中文标签切换为英文；
+% 未指定时保持中文。字号 11pt、纸张 A4、页边距等一律写死在下面。
 % 理由：这些值与「照片 xshift」「边框几何」「分割线与照片右边界对齐」互相咬合，
 % 拆成可调选项等于把耦合关系暴露给使用者，容易一改就错位。
 % 要改版式请直接改本文件里的值，并同步检查 tzcan-personalinfo.sty
@@ -9,8 +10,11 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{resume-tzcan}[2026/10/12 Created by Tzcan]
 
-% 本类零选项：收到任何选项只报警告，不改行为。
-\DeclareOption*{\ClassWarning{resume-tzcan}{本类不接受选项，已忽略 \CurrentOption}}
+% 语言选项：默认中文，只有显式传入 english 时才切换组件内置标签。
+\newif\ifcvenglish
+\cvenglishfalse
+\DeclareOption{english}{\cvenglishtrue}
+\DeclareOption*{\ClassWarning{resume-tzcan}{本类不支持选项，已忽略 \CurrentOption}}
 \ProcessOptions\relax
 
 % 基础类。字号与纸张在这里定死，不接受使用者覆盖。
@@ -91,6 +95,16 @@
 % 自动选用 SimSun、KaiTi、华文宋体等系统字体。这里只改变字体来源，
 % 字号、行距、页边距、组件间距和边框几何仍由模板原有参数控制。
 \RequirePackage[fontset=fandol]{ctex}
+
+% 英文模式使用 TeX Live 自带的 Latin Modern Roman Demi。
+% 只替换西文字体，ctex 的 Fandol 中文字体配置保持不变。
+\ifcvenglish
+  \setmainfont{lmromandemi10-regular.otf}[
+    ItalicFont     = lmromandemi10-oblique.otf,
+    BoldFont       = lmromandemi10-regular.otf,
+    BoldItalicFont = lmromandemi10-oblique.otf
+  ]
+\fi
 
 % 统一正文：模板中的 \small 统一定为 11pt，与常规字号一致。
 % 行距同步设为模板正文的标准行距 13.6pt。
