@@ -35,7 +35,7 @@ jobs:
 
           VERSION="${GITHUB_REF_NAME#v}"
 
-          package_paths=(
+          required_paths=(
             ".latexmkrc"
             "main.tex"
             "assets"
@@ -48,18 +48,33 @@ jobs:
             [ -f "${dir}main.tex" ] || continue
             name="${dir%/}"
 
-            for required in "${package_paths[@]}"; do
+            for required in "${required_paths[@]}"; do
               if [ ! -e "${dir}${required}" ]; then
                 echo "Missing required release path: ${dir}${required}" >&2
                 exit 1
               fi
             done
 
+            package_paths=(
+              ".latexmkrc"
+            )
+
+            for tex in "${dir}"*.tex; do
+              package_paths+=("${tex#"${dir}"}")
+            done
+
+            package_paths+=(
+              "assets"
+              "scripts"
+              "styles"
+              "USAGE.md"
+            )
+
             echo "Packaging template: $name"
 
             zip_name="Resume.Template.${name#template-}-${VERSION}.zip"
 
-            # 六个发布路径直接放在 zip 根目录，不额外创建模板名目录。
+            # 发布路径直接放在 zip 根目录，不额外创建模板名目录。
             git archive \
               --format=zip \
               -o "dist/${zip_name}" \
