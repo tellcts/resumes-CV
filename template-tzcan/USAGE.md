@@ -105,6 +105,9 @@ latexmk another_resume.tex
 
 ## 修改简历内容
 
+> [!TIP]
+> 需要英文简历时，可直接使用模板自带的 `main_en.tex`；入口配置、编译命令和自动标签说明见[英文简历](#英文简历)。
+
 ### 命令顺序
 
 - 下面按 `main.tex` 自上而下出现的顺序说明。每个章节都由 `\cvsection` 开始，后面接该章节的一个或多个内容条目。
@@ -462,6 +465,157 @@ latexmk another_resume.tex
 日期中的范围建议统一写成 `2026.06 --- 2026.08`。`---` 会显示为较长的破折号，
 同一份简历内应保持日期格式一致。
 
+## 英文简历
+
+模板通过文档类的 `english` 选项支持英文简历。英文模式会切换组件内置的字段标签和西文字体，
+但姓名、经历、章节标题等用户填写的内容不会被自动翻译，仍需要直接用英文编写。
+
+```latex
+\documentclass[english]{resume-tzcan}
+```
+
+开始使用英文模式时，建议保留一份中文 `main.tex`，再把英文内容放在独立的 `main_en.tex` 中。
+两套简历可以共用 `assets/` 中的照片和水印，但分别编译、分别输出 PDF，避免在同一个文件里反复切换语言。
+
+### 使用仓库自带的英文示例
+
+Git 仓库中的 `main_en.tex` 已提供一份完整的英文示例，可以复制一份后直接替换姓名、联系方式、
+学校、公司和经历。若下载的 Release 包中没有该文件，可以把 `main.tex` 复制为 `main_en.tex`，
+然后修改文件第一条命令：
+
+```diff
+- \documentclass{resume-tzcan}
++ \documentclass[english]{resume-tzcan}
+```
+
+如果只需要英文简历，也可以在全文中搜索并替换中文字段，然后按下面的命令编译。
+
+### 编译英文简历
+
+以下命令都在 `template-tzcan/` 模板根目录执行。
+
+- 本地 TeX Live
+
+```bash
+# 单次编译
+latexmk main_en.tex
+
+# 常驻编译：保存 main_en.tex 后自动重编
+latexmk -pvc main_en.tex
+```
+
+- Docker（Windows PowerShell）
+
+```powershell
+.\scripts\docker-build.ps1 main_en.tex
+```
+
+- Docker（macOS & Linux）
+
+```bash
+./scripts/docker-build.sh main_en.tex
+```
+
+英文简历的 PDF 输出路径为：
+
+```text
+build/main_en.pdf
+```
+
+如果使用 Overleaf，请保持项目的根目录结构不变，在项目设置中选择 `XeLaTeX`，并将
+`main_en.tex` 设为 Main document 后重新编译。
+
+### 新建或修改英文入口文件
+
+如果要自己新建英文简历，可以从下面的最小示例开始。命令名称和键名与中文简历完全一致，
+只需要在 `\documentclass` 中加入 `english`，并用英文填写参数内容。
+
+```latex
+\documentclass[english]{resume-tzcan}
+
+\begin{document}
+
+\cvname{San Zhang}
+
+\cvpersonalinfo{
+  phone    = {+86 188--8888--8888},
+  email    = {someone@example.com},
+  link     = {https://github.com/your-name | GitHub},
+  identity = {2027 Graduate},
+  target   = {Software Engineer},
+}
+
+\cvsection{\faLaptopCode}{Projects}
+\cvproject{
+  name = {Linux Host Monitoring Platform},
+  date = {2026.02 --- 2026.04},
+  intro = {A lightweight monitoring platform for Linux hosts.},
+  tech = {Docker~\midbullet~Prometheus~\midbullet~Grafana},
+  duty = {
+  \item Deployed Prometheus, Grafana, and Node Exporter with Docker Compose.
+  },
+  highlight = {
+  \item Reduced the time required to detect resource anomalies.
+  },
+}
+
+\cvsection{\faGraduationCap}{Education}
+\cveducation{
+  date    = {2023.09 --- 2027.06},
+  school  = {East China Jiaotong University},
+  major   = {Computer Science},
+  degree  = {Bachelor's Degree},
+  content = {
+  \item Major ranking: Top 20\% (GPA: 4.0 / 5.0)
+  },
+}
+
+\cvsection{\faGear}{Technical Skills}
+\cvskillcategory{
+  name    = {Programming},
+  content = {Python, Shell, SQL, and basic C\#.},
+}
+
+\end{document}
+```
+
+完整示例还包含实习、工作、荣誉和自我评价等章节，可继续参考 `main_en.tex`。
+
+### 英文模式的内置标签
+
+加上 `english` 后，组件自动生成的字段标签会切换为英文，冒号也会从全角 `：` 切换为半角 `: `。
+
+| 使用位置                             | 中文模式标签 | 英文模式标签      |
+| ------------------------------------ | ------------ | ----------------- |
+| `\cvproject` 的 `intro`              | 项目介绍     | `Overview`        |
+| `\cvproject` 的 `tech`               | 技术栈       | `Tech Stack`      |
+| `\cvproject` 的 `duty`               | 个人职责     | `Responsibilities` |
+| `\cvproject` 的 `highlight`          | 项目亮点     | `Highlights`      |
+| `\cvinternship` 的 `duty`            | 岗位职责     | `Responsibilities` |
+| `\cvinternship` 的 `achievement`     | 产出成果     | `Achievements`    |
+| `\cvwork` 的 `duty`                  | 工作职责     | `Responsibilities` |
+| `\cvwork` 的 `achievement`           | 工作成果     | `Achievements`    |
+
+以下内容不会被语言选项自动翻译，需要手动填写英文：
+
+- `\cvsection` 的第二个参数，例如把「项目经历」写成 `Projects`。
+- `\cvpersonalinfo` 中的身份、性别、年龄和求职目标。
+- 项目、公司、学校、专业、技能、奖项及所有正文内容。
+- 日期中的英文月份或说明文字。
+
+章节标题可按目标地区选择常见写法，例如 `Projects`、`Experience`、`Education`、
+`Technical Skills`、`Publications`、`Honors and Awards`。同一份英文简历中应保持术语和日期格式一致。
+
+### 英文简历注意事项
+
+- 英文模式会把西文字体切换为 TeX Live 自带的 Latin Modern Roman Demi；不需要额外安装英文字体。
+- LaTeX 中的 `%`、`#`、`&`、`_` 等字符具有特殊含义，正文中如需显示，必须转义，例如 `5\%`、`C\#`。
+- 技术栈仍可用 `~\midbullet~` 分隔，例如 `Python~\midbullet~SQL~\midbullet~Docker`。
+- 日期范围仍建议写成 `2026.06 --- 2026.08`，保证中英文模板视觉一致。
+- 英文句子通常比中文更长，填写后应检查分页、列表折行和照片与正文的间距。
+- 面向北美或国际技术岗位时，通常可根据招聘要求删除 `age`、`gender` 和证件照；欧洲、学术或明确要求完整个人信息的岗位可保留。
+- 提交前建议分别编译中文和英文入口，确认 `build/main.pdf` 与 `build/main_en.pdf` 都是所需的最新版本。
+
 ## 版式与配色
 
 只修改内容时不需要打开 `styles/`。需要调整版式时，可参考下面的位置：
@@ -496,7 +650,8 @@ latexmk another_resume.tex
 ```text
 template-tzcan/
 ├── .latexmkrc              # latexmk 配置
-├── main.tex                # 简历内容
+├── main.tex                # 中文简历内容
+├── main_en.tex             # 英文简历内容
 ├── USAGE.md                # 使用说明
 ├── assets/                 # 证件照、校徽、效果图与操作截图
 │   ├── badges/
