@@ -301,6 +301,11 @@
   \group_begin:
   \keys_set:nn { cv / personalinfo } {#1}
   \begin{center}
+    % 中文简历的个人信息栏统一加粗；英文简历保持原有字重。
+    \ifcvenglish
+    \else
+      \bfseries
+    \fi
     % --- 第一行：联系方式 ---
     \seq_clear:N \l__cv_pi_contact_seq
     \__cv_collect:Nnn \l__cv_pi_phone_tl

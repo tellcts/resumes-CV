@@ -191,7 +191,12 @@
           \normalsize\color{black}
           \tl_use:N \l__cv_pj_link_icon_tl
           \enspace
-          \tl_use:N \l__cv_pj_link_label_tl
+          % 中文简历中的链接文字标签加粗；英文简历保持原有字重。
+          \ifcvenglish
+            \tl_use:N \l__cv_pj_link_label_tl
+          \else
+            \textbf{\tl_use:N \l__cv_pj_link_label_tl}
+          \fi
         }
       }
       \hfill{\normalsize\bfseries \tl_use:N \l__cv_pj_date_tl}\par
